@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/api/client.ts","./src/components/depthpanel.tsx","./src/components/pricespreadchart.tsx","./src/components/tradetape.tsx","./src/pages/architecturepage.tsx","./src/pages/dashboardpage.tsx"],"version":"5.9.3"}

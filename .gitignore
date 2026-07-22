@@ -1,3 +1,7 @@
 .vs
 out
 build
+.venv
+node_modules
+dashboard/backend/runs/
+dashboard/backend/app/__pycache__/

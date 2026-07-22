@@ -4,6 +4,7 @@
 #include "TradeLogAgent.h"
 #include "OrderLogAgent.h"
 #include "L1LogAgent.h"
+#include "DepthLogAgent.h"
 #include "BouchaudAgent.h"
 #include "ImpactAgent.h"
 #include "SetupAgent.h"
@@ -144,6 +145,10 @@ void Simulation::setupChildConfiguration(const pugi::xml_node& node, const std::
 			m_agentList.push_back(std::move(eaptr));
 		} else if (nodeName == "L1LogAgent") {
 			auto eaptr = std::make_unique<L1LogAgent>(this);
+			eaptr->configure(*nit, configurationPath);
+			m_agentList.push_back(std::move(eaptr));
+		} else if (nodeName == "DepthLogAgent") {
+			auto eaptr = std::make_unique<DepthLogAgent>(this);
 			eaptr->configure(*nit, configurationPath);
 			m_agentList.push_back(std::move(eaptr));
 		} else if (nodeName == "BouchaudAgent") {

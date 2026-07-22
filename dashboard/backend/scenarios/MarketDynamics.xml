@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!-- Curated dashboard scenario: a random-walk market maker provides two-sided
+     quotes while a Bouchaud zero-intelligence agent submits noisy order flow.
+     Produces a lively price series, steady trades and a populated book. -->
+<Simulation start="0" duration="500001">
+    <ExchangeAgent name="MARKET" algorithm="PriceTime" />
+
+    <RandomWalkMarketMakerAgent
+        name="MARKET_MAKER"
+        exchange="MARKET"
+        halfSpread="0.05"
+        depth="5"
+        p="0.5"
+        priceStep="0.05"
+        timeStep="100"
+        init="100"
+        lb="90"
+        ub="110"
+        />
+
+    <BouchaudAgent
+        name="NOISE_TRADER"
+        exchange="MARKET"
+        volumeUnit="2"
+        orderMeanArrivalTime="50"
+        orderMeanLifeTime="5000"
+        marketOrderFraction="0.1"
+        delta0="1.0"
+        delta1="1.0"
+        mu="0.6"
+        />
+</Simulation>

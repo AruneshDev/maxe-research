@@ -15,6 +15,8 @@ add_executable (TheSimulator
 	"BouchaudAgent.h"
 	"Decimal.cpp"
 	"Decimal.h"
+	"DepthLogAgent.cpp"
+	"DepthLogAgent.h"
 	"DoobAgent.cpp"
 	"DoobAgent.h"
 	"ExchangeAgent.cpp"
@@ -75,3 +77,6 @@ add_executable (TheSimulator
 
 add_subdirectory ("dimcli")
 add_subdirectory ("pugi")
+
+find_package (pybind11 CONFIG REQUIRED)
+target_link_libraries (TheSimulator PRIVATE pybind11::embed)
